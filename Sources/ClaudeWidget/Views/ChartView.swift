@@ -31,7 +31,7 @@ struct ChartView: View {
                                 .fill(Color.orange)
                                 .frame(
                                     width: 18,
-                                    height: max(4, CGFloat(day.messageCount) / CGFloat(maxMessages) * 150)
+                                    height: day.messageCount > 0 ? max(4, CGFloat(day.messageCount) / CGFloat(maxMessages) * 150) : 0
                                 )
                             Text(shortDate(day.date))
                                 .font(.system(size: 7))
@@ -51,7 +51,7 @@ struct ChartView: View {
                 Text("Summary")
                     .font(.headline)
                 StatRow(label: "Total Sessions", value: "\(totalSessions)")
-                StatRow(label: "Total Messages", value: CostCalculator.formatTokens(totalMessages))
+                StatRow(label: "Total Messages", value: CostCalculator.formatCount(totalMessages))
                 if let first = firstSessionDate {
                     StatRow(label: "First Session", value: String(first.prefix(10)))
                 }

@@ -3,10 +3,14 @@ import SwiftUI
 struct TodayView: View {
     let stats: StatsCache
 
+    private static let dateFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        return f
+    }()
+
     private var todayDate: String {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyy-MM-dd"
-        return formatter.string(from: Date())
+        Self.dateFormatter.string(from: Date())
     }
 
     private var todayActivity: DailyActivity? {
@@ -40,7 +44,7 @@ struct TodayView: View {
                 Text("All Time")
                     .font(.headline)
                 StatRow(label: "Total Sessions", value: "\(stats.totalSessions)")
-                StatRow(label: "Total Messages", value: CostCalculator.formatTokens(stats.totalMessages))
+                StatRow(label: "Total Messages", value: CostCalculator.formatCount(stats.totalMessages))
                 StatRow(label: "Est. Cost", value: CostCalculator.formatCost(
                     CostCalculator.totalCost(modelUsage: stats.modelUsage)
                 ))

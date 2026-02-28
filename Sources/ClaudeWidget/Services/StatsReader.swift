@@ -43,7 +43,13 @@ class StatsReader: ObservableObject {
             queue: .main
         )
         dispatchSource?.setEventHandler { [weak self] in
-            self?.loadStats()
+            guard let self = self else { return }
+            self.loadStats()
+            // After rename, fd points to old inode. Re-watch the new file.
+            if let data = self.dispatchSource?.data, data.contains(.rename) {
+                self.stopWatching()
+                self.startWatching()
+            }
         }
         dispatchSource?.setCancelHandler { [weak self] in
             if let fd = self?.fileDescriptor, fd >= 0 {

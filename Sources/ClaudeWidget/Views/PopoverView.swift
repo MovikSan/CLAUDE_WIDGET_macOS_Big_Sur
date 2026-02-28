@@ -66,6 +66,18 @@ struct PopoverView: View {
                 ProgressView()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            Divider()
+            HStack {
+                Spacer()
+                Button("Quit") {
+                    NSApplication.shared.terminate(nil)
+                }
+                .buttonStyle(PlainButtonStyle())
+                .foregroundColor(.secondary)
+                .font(.caption)
+                .padding(.trailing, 12)
+                .padding(.bottom, 6)
+            }
         }
         .frame(width: 400, height: 500)
     }

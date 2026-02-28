@@ -50,6 +50,13 @@ enum CostCalculator {
         return "\(count)"
     }
 
+    static func formatCount(_ count: Int) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        formatter.groupingSeparator = ","
+        return formatter.string(from: NSNumber(value: count)) ?? "\(count)"
+    }
+
     static func modelDisplayName(_ model: String) -> String {
         switch model {
         case "claude-opus-4-6": return "Opus 4.6"
