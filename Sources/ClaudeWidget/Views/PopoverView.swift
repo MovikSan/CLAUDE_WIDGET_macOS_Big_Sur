@@ -22,7 +22,7 @@ struct PopoverView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 8)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(PlainButtonStyle())
                     .background(selectedTab == tab ? Color.orange.opacity(0.1) : Color.clear)
                     .cornerRadius(6)
                 }

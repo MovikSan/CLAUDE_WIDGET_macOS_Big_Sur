@@ -58,8 +58,7 @@ struct TokenRow: View {
                 .font(.callout)
             Spacer()
             Text(CostCalculator.formatTokens(value))
-                .monospacedDigit()
-                .font(.callout)
+                .font(.system(.callout, design: .monospaced))
         }
         .padding(.leading, 8)
     }

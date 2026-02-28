@@ -61,7 +61,7 @@ struct StatRow: View {
             Spacer()
             Text(value)
                 .fontWeight(.medium)
-                .monospacedDigit()
+                .font(.system(.body, design: .monospaced))
         }
     }
 }
