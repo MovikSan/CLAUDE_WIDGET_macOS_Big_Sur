@@ -4,10 +4,12 @@ enum WidgetTab: String, CaseIterable {
     case today = "Today"
     case tokens = "Tokens"
     case chart = "Chart"
+    case limits = "Limits"
 }
 
 struct PopoverView: View {
     @ObservedObject var reader: StatsReader
+    @ObservedObject var fetcher: UsageFetcher
     @State private var selectedTab: WidgetTab = .today
 
     var body: some View {
@@ -34,7 +36,9 @@ struct PopoverView: View {
                 .padding(.top, 4)
 
             // Content
-            if let stats = reader.stats {
+            if selectedTab == .limits {
+                LimitsView(fetcher: fetcher)
+            } else if let stats = reader.stats {
                 Group {
                     switch selectedTab {
                     case .today:
@@ -49,6 +53,8 @@ struct PopoverView: View {
                             totalMessages: stats.totalMessages,
                             firstSessionDate: stats.firstSessionDate
                         )
+                    case .limits:
+                        EmptyView() // Handled above
                     }
                 }
             } else if let error = reader.error {
