@@ -1,0 +1,72 @@
+import SwiftUI
+
+enum WidgetTab: String, CaseIterable {
+    case today = "Today"
+    case tokens = "Tokens"
+    case chart = "Chart"
+}
+
+struct PopoverView: View {
+    @ObservedObject var reader: StatsReader
+    @State private var selectedTab: WidgetTab = .today
+
+    var body: some View {
+        VStack(spacing: 0) {
+            // Tab bar
+            HStack(spacing: 0) {
+                ForEach(WidgetTab.allCases, id: \.self) { tab in
+                    Button(action: { selectedTab = tab }) {
+                        Text(tab.rawValue)
+                            .font(Font.subheadline.weight(selectedTab == tab ? .semibold : .regular))
+                            .foregroundColor(selectedTab == tab ? .orange : .secondary)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 8)
+                    }
+                    .buttonStyle(.plain)
+                    .background(selectedTab == tab ? Color.orange.opacity(0.1) : Color.clear)
+                    .cornerRadius(6)
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.top, 8)
+
+            Divider()
+                .padding(.top, 4)
+
+            // Content
+            if let stats = reader.stats {
+                Group {
+                    switch selectedTab {
+                    case .today:
+                        TodayView(stats: stats)
+                    case .tokens:
+                        TokensView(modelUsage: stats.modelUsage)
+                    case .chart:
+                        ChartView(
+                            dailyActivity: stats.dailyActivity,
+                            dailyModelTokens: stats.dailyModelTokens,
+                            totalSessions: stats.totalSessions,
+                            totalMessages: stats.totalMessages,
+                            firstSessionDate: stats.firstSessionDate
+                        )
+                    }
+                }
+            } else if let error = reader.error {
+                VStack {
+                    Image(systemName: "exclamationmark.triangle")
+                        .font(.largeTitle)
+                        .foregroundColor(.orange)
+                    Text(error)
+                        .foregroundColor(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding()
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                ProgressView()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .frame(width: 400, height: 500)
+    }
+}
