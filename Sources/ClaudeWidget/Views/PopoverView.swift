@@ -36,41 +36,44 @@ struct PopoverView: View {
                 .padding(.top, 4)
 
             // Content
-            if selectedTab == .limits {
-                LimitsView(fetcher: fetcher)
-            } else if let stats = reader.stats {
-                Group {
-                    switch selectedTab {
-                    case .today:
-                        TodayView(stats: stats)
-                    case .tokens:
-                        TokensView(modelUsage: stats.modelUsage)
-                    case .chart:
-                        ChartView(
-                            dailyActivity: stats.dailyActivity,
-                            dailyModelTokens: stats.dailyModelTokens,
-                            totalSessions: stats.totalSessions,
-                            totalMessages: stats.totalMessages,
-                            firstSessionDate: stats.firstSessionDate
-                        )
-                    case .limits:
-                        EmptyView() // Handled above
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    if selectedTab == .limits {
+                        LimitsView(fetcher: fetcher)
+                    } else if let stats = reader.stats {
+                        switch selectedTab {
+                        case .today:
+                            TodayView(stats: stats)
+                        case .tokens:
+                            TokensView(modelUsage: stats.modelUsage)
+                        case .chart:
+                            ChartView(
+                                dailyActivity: stats.dailyActivity,
+                                dailyModelTokens: stats.dailyModelTokens,
+                                totalSessions: stats.totalSessions,
+                                totalMessages: stats.totalMessages,
+                                firstSessionDate: stats.firstSessionDate
+                            )
+                        case .limits:
+                            EmptyView()
+                        }
+                    } else if let error = reader.error {
+                        VStack {
+                            Image(systemName: "exclamationmark.triangle")
+                                .font(.largeTitle)
+                                .foregroundColor(.orange)
+                            Text(error)
+                                .foregroundColor(.secondary)
+                                .multilineTextAlignment(.center)
+                                .padding()
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    } else {
+                        ProgressView()
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
                     }
                 }
-            } else if let error = reader.error {
-                VStack {
-                    Image(systemName: "exclamationmark.triangle")
-                        .font(.largeTitle)
-                        .foregroundColor(.orange)
-                    Text(error)
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
-                        .padding()
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                ProgressView()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity, alignment: .topLeading)
             }
             Divider()
             HStack {

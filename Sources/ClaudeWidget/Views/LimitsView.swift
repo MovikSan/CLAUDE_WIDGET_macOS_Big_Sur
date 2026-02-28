@@ -20,8 +20,7 @@ struct LimitsView: View {
                 }
                 Spacer()
             } else if let usage = fetcher.usage {
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: 16) {
                         if let fiveHour = usage.fiveHour {
                             UsageSection(
                                 title: "5-Hour Window",
@@ -77,7 +76,6 @@ struct LimitsView: View {
                             .disabled(fetcher.isLoading)
                             Spacer()
                         }
-                    }
                 }
             } else if let error = fetcher.error {
                 VStack(spacing: 8) {

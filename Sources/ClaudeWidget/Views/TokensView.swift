@@ -8,8 +8,7 @@ struct TokensView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 16) {
                 Text("Tokens by Model")
                     .font(Font.title2.bold())
 
@@ -41,9 +40,8 @@ struct TokensView: View {
                         .font(Font.title3.bold())
                         .foregroundColor(.orange)
                 }
-            }
-            .padding()
         }
+        .padding()
     }
 }
 
