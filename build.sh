@@ -16,6 +16,7 @@ swiftc -O -o "$APP_NAME" \
   Sources/ClaudeWidget/Models/UsageData.swift \
   Sources/ClaudeWidget/Services/StatsReader.swift \
   Sources/ClaudeWidget/Services/UsageFetcher.swift \
+  Sources/ClaudeWidget/Services/SessionParser.swift \
   Sources/ClaudeWidget/Utilities/CostCalculator.swift \
   Sources/ClaudeWidget/Views/TodayView.swift \
   Sources/ClaudeWidget/Views/TokensView.swift \

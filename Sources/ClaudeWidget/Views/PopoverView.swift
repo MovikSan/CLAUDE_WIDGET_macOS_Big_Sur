@@ -10,6 +10,7 @@ enum WidgetTab: String, CaseIterable {
 struct PopoverView: View {
     @ObservedObject var reader: StatsReader
     @ObservedObject var fetcher: UsageFetcher
+    @ObservedObject var parser: SessionParser
     @State private var selectedTab: WidgetTab = .today
 
     var body: some View {
@@ -45,7 +46,7 @@ struct PopoverView: View {
                         case .today:
                             TodayView(stats: stats)
                         case .tokens:
-                            TokensView(modelUsage: stats.modelUsage)
+                            TokensView(parser: parser, modelUsageAllTime: stats.modelUsage)
                         case .chart:
                             ChartView(
                                 dailyActivity: stats.dailyActivity,
