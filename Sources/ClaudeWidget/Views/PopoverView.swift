@@ -44,7 +44,7 @@ struct PopoverView: View {
                     } else if let stats = reader.stats {
                         switch selectedTab {
                         case .today:
-                            TodayView(stats: stats)
+                            TodayView(stats: stats, parser: parser)
                         case .tokens:
                             TokensView(parser: parser, modelUsageAllTime: stats.modelUsage)
                         case .chart:

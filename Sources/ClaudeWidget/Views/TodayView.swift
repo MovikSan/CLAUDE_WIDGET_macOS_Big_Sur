@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TodayView: View {
     let stats: StatsCache
+    @ObservedObject var parser: SessionParser
 
     private static let dateFormatter: DateFormatter = {
         let f = DateFormatter()
@@ -13,14 +14,12 @@ struct TodayView: View {
         Self.dateFormatter.string(from: Date())
     }
 
-    private var todayActivity: DailyActivity? {
-        stats.dailyActivity.first { $0.date == todayDate }
+    private var todaySessionStats: DailySessionStats? {
+        parser.dailyStats[todayDate]
     }
 
     private var todayTokens: Int {
-        stats.dailyModelTokens
-            .first { $0.date == todayDate }?
-            .tokensByModel.values.reduce(0, +) ?? 0
+        parser.modelUsageByDate[todayDate]?.values.reduce(0) { $0 + $1.outputTokens } ?? 0
     }
 
     var body: some View {
@@ -28,11 +27,14 @@ struct TodayView: View {
             Text("Today")
                 .font(Font.title2.bold())
 
-            if let activity = todayActivity {
+            if let activity = todaySessionStats {
                 StatRow(label: "Sessions", value: "\(activity.sessionCount)")
                 StatRow(label: "Messages", value: "\(activity.messageCount)")
                 StatRow(label: "Tool Calls", value: "\(activity.toolCallCount)")
                 StatRow(label: "Output Tokens", value: CostCalculator.formatTokens(todayTokens))
+            } else if parser.isLoading {
+                ProgressView()
+                    .frame(maxWidth: .infinity)
             } else {
                 Text("No activity today")
                     .foregroundColor(.secondary)
@@ -51,6 +53,11 @@ struct TodayView: View {
             }
         }
         .padding()
+        .onAppear {
+            if parser.modelUsageByDate.isEmpty {
+                parser.parseInBackground()
+            }
+        }
     }
 }
 
